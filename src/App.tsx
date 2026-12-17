@@ -14,17 +14,21 @@ const MARQUEE_PHRASE =
 export function App() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [activeCategory, setActiveCategory] = useState<DestinationCategory>('all');
-  const [bgFailed, setBgFailed] = useState(false);
+  const [bgIndex, setBgIndex] = useState(0);
+  const bgSources = [
+    '/assets/aistudio/web-background_8539c30b.png',
+    '/public/assets/aistudio/web-background_8539c30b.png',
+  ];
 
   return (
     <div className="relative min-h-screen bg-[#080B12] text-zinc-100">
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        {!bgFailed && (
+        {bgIndex < bgSources.length && (
           <img
-            src="/assets/aistudio/web-background_8539c30b.png"
+            src={bgSources[bgIndex]}
             alt=""
             referrerPolicy="no-referrer"
-            onError={() => setBgFailed(true)}
+            onError={() => setBgIndex((prev) => prev + 1)}
             className="h-full w-full object-cover object-center opacity-100"
           />
         )}

@@ -6,7 +6,11 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenArtwork }) => {
-  const [mobileArtFailed, setMobileArtFailed] = useState(false);
+  const [heroArtIndex, setHeroArtIndex] = useState(0);
+  const heroArtSources = [
+    '/assets/aistudio/web-background_8539c30b.png',
+    '/public/assets/aistudio/web-background_8539c30b.png',
+  ];
 
   return (
     <section id="top" className="mx-auto max-w-6xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-16 lg:px-8">
@@ -66,12 +70,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenArtwork }) => {
             aria-label="Inspect Hubaka Universe key artwork in full view"
             className="group relative flex min-h-[260px] w-full flex-col justify-end overflow-hidden rounded-2xl border border-white/20 bg-[#0B0F1A] text-left shadow-xl transition-all duration-150 hover:border-[#F2B705]/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B705] lg:h-full lg:min-h-[360px]"
           >
-            {!mobileArtFailed ? (
+            {heroArtIndex < heroArtSources.length ? (
               <img
-                src="/assets/aistudio/web-background_8539c30b.png"
+                src={heroArtSources[heroArtIndex]}
                 alt="Low-poly sci-fi game battleground with a crowned blue tank boss, jetpack shooter, and survivor"
                 referrerPolicy="no-referrer"
-                onError={() => setMobileArtFailed(true)}
+                onError={() => setHeroArtIndex((prev) => prev + 1)}
                 className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-200 group-hover:scale-[1.03]"
               />
             ) : (
