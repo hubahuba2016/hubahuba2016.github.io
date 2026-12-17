@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Maximize2, Layers } from 'lucide-react';
+import { ArrowUpRight, Maximize2, Layers } from './Icons';
 import {
   DESTINATIONS,
   FILTER_TABS,

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Maximize2, Gamepad2 } from 'lucide-react';
+import { ArrowUpRight, Maximize2, Gamepad2 } from './Icons';
 
 interface HeroProps {
   onOpenArtwork: (index: number) => void;

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from './Icons';
 import { GALLERY_ARTWORKS } from '../data/portfolio';
 
 interface ArtworkLightboxProps {
