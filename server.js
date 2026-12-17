@@ -4,29 +4,15 @@ import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const distDir = path.join(__dirname, 'dist');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
-const BLOCKED_FILES = new Set([
-  '/server.js',
-  '/package.json',
-  '/package-lock.json',
-  '/metadata.json',
-]);
-
-app.use((req, res, next) => {
-  const reqPath = req.path.toLowerCase();
-  if (reqPath.startsWith('/.') || BLOCKED_FILES.has(reqPath)) {
-    return res.status(404).send('Not found');
-  }
-  next();
-});
-
-app.use(express.static(__dirname, { index: 'index.html' }));
+app.use(express.static(distDir, { index: 'index.html' }));
 
 app.get('*', (_req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.sendFile(path.join(distDir, 'index.html'));
 });
 
 app.listen(PORT, '0.0.0.0', () => {
